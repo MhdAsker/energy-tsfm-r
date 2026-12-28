@@ -10,5 +10,6 @@ These are aggregate exports from the saved evaluations. Each table keeps the stu
 | Adaptive fusion | [Phase 5 tables](phase5/) | [Phase 5 report](../reports/PHASE_5_RESULTS.md) |
 | Expanded numerical evaluation | [Phase 5A tables](phase5a/) | [Phase 5A report](../reports/PHASE_5A_RESULTS.md) |
 | Weather, text and news | [Phase 5B tables](phase5b/) | [Phase 5B report](../reports/PHASE_5B_RESULTS.md) |
+| Contextual steering and robustness | [Phase 6 tables](phase6/) | [Phase 6 report](../reports/PHASE_6_RESULTS.md) |
 
 Error magnitudes and differences use €/MWh unless the metric defines a different scale. Positive paired MAE changes indicate higher error for the first arm. The 2026 results are exploratory retrospective evaluations.

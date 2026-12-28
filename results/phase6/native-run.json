@@ -1,0 +1,481 @@
+{
+  "registration": {
+    "phase5a_identity": "f8f80dd78ad2937b1685a4579490d41146dce4d3575e03522fc501b371bad889",
+    "phase5b_sample_sha256": "669804cdf094d9b5ae43a6385b551a8d17577cbe78321ed8d86b8b47e6631ffe",
+    "protocol_sha256": "bafb351158c22902e76c2100090fa1210df66afa0904873bd9e9d9b77ecbf868",
+    "source_evidence_sha256": "8e8bfc0cd825a31ba52d862340be3aa8613319ffb2c8fd4b5738e7f13f0abc20",
+    "n": 336,
+    "uses_2027_targets": false
+  },
+  "config": "bafb351158c22902e76c2100090fa1210df66afa0904873bd9e9d9b77ecbf868",
+  "origins": "00c49399750f894b2b86aa2d319d4edd06f4cbf4f06fdb2d01e98206d9bf06ee",
+  "chronos_package": "3.0.0",
+  "chronos_checkpoint": {
+    "repo": "amazon/chronos-3-mini",
+    "revision": "beab35ff4ac40b6a0c1c814cc2911c87af64cc2f",
+    "max_context": 32768,
+    "license": "Apache-2.0",
+    "cutoff": "2025-01-15"
+  },
+  "native_text_version": 1,
+  "core_arms": {
+    "compact": {
+      "family": "narrative",
+      "narrative": "N1",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "factual": {
+      "family": "narrative",
+      "narrative": "N2",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "temporal": {
+      "family": "narrative",
+      "narrative": "N3",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "phase5b": {
+      "family": "narrative",
+      "narrative": "N4",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "economic": {
+      "family": "narrative",
+      "narrative": "N5",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "directional": {
+      "family": "narrative",
+      "narrative": "N6",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "uncertainty": {
+      "family": "narrative",
+      "narrative": "N7",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "analogue_original": {
+      "family": "retrieval",
+      "narrative": "N8",
+      "translator": "S1",
+      "source": "analogue",
+      "treatment": "",
+      "offline": false
+    },
+    "briefing": {
+      "family": "narrative",
+      "narrative": "N9",
+      "translator": "S1",
+      "source": "combined",
+      "treatment": "",
+      "offline": false
+    },
+    "vocab_quarter": {
+      "family": "translator",
+      "narrative": "N10",
+      "translator": "S2",
+      "source": "weather",
+      "treatment": "quarter",
+      "offline": false
+    },
+    "vocab_duration": {
+      "family": "translator",
+      "narrative": "N10",
+      "translator": "S2",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "constrained": {
+      "family": "translator",
+      "narrative": "N10",
+      "translator": "S4",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "llm": {
+      "family": "translator",
+      "narrative": "N4",
+      "translator": "S3",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "analogue_compact": {
+      "family": "retrieval",
+      "narrative": "N8",
+      "translator": "S1",
+      "source": "analogue",
+      "treatment": "compact",
+      "offline": false
+    },
+    "analogue_detailed": {
+      "family": "retrieval",
+      "narrative": "N8",
+      "translator": "S1",
+      "source": "analogue",
+      "treatment": "detailed",
+      "offline": false
+    },
+    "analogue_uncertain": {
+      "family": "retrieval",
+      "narrative": "N8",
+      "translator": "S1",
+      "source": "analogue",
+      "treatment": "uncertain",
+      "offline": false
+    },
+    "analogue_waypoint": {
+      "family": "retrieval",
+      "narrative": "N10",
+      "translator": "S2",
+      "source": "analogue",
+      "treatment": "retrieved_target",
+      "offline": false
+    }
+  },
+  "diagnostic_arms": {
+    "irrelevant": {
+      "family": "robustness",
+      "narrative": "N2",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "irrelevant",
+      "offline": true
+    },
+    "mismatched": {
+      "family": "robustness",
+      "narrative": "N2",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "mismatched",
+      "offline": true
+    },
+    "reversed": {
+      "family": "robustness",
+      "narrative": "N6",
+      "translator": "S2",
+      "source": "weather",
+      "treatment": "reversed",
+      "offline": true
+    },
+    "contradictory": {
+      "family": "robustness",
+      "narrative": "N6",
+      "translator": "S2",
+      "source": "weather",
+      "treatment": "contradictory",
+      "offline": true
+    },
+    "redundant": {
+      "family": "robustness",
+      "narrative": "N4",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "redundant",
+      "offline": true
+    },
+    "duplicate": {
+      "family": "robustness",
+      "narrative": "N4",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "duplicate",
+      "offline": true
+    },
+    "missing": {
+      "family": "robustness",
+      "narrative": "N4",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "missing",
+      "offline": true
+    },
+    "definitive": {
+      "family": "robustness",
+      "narrative": "N6",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "definitive",
+      "offline": true
+    },
+    "conditional": {
+      "family": "robustness",
+      "narrative": "N6",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "conditional",
+      "offline": true
+    },
+    "explicit_uncertain": {
+      "family": "robustness",
+      "narrative": "N6",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "explicit_uncertain",
+      "offline": true
+    },
+    "wrong_magnitude": {
+      "family": "robustness",
+      "narrative": "N2",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "wrong_magnitude",
+      "offline": true
+    },
+    "shifted": {
+      "family": "robustness",
+      "narrative": "N10",
+      "translator": "S2",
+      "source": "weather",
+      "treatment": "shifted",
+      "offline": true
+    },
+    "multiple": {
+      "family": "robustness",
+      "narrative": "N10",
+      "translator": "S2",
+      "source": "weather",
+      "treatment": "multiple",
+      "offline": true
+    },
+    "guarded_conflict": {
+      "family": "robustness",
+      "narrative": "N10",
+      "translator": "S4",
+      "source": "weather",
+      "treatment": "guarded_conflict",
+      "offline": true
+    },
+    "guarded_magnitude": {
+      "family": "robustness",
+      "narrative": "N2",
+      "translator": "S4",
+      "source": "weather",
+      "treatment": "guarded_magnitude",
+      "offline": true
+    },
+    "guarded_timing": {
+      "family": "robustness",
+      "narrative": "N10",
+      "translator": "S4",
+      "source": "weather",
+      "treatment": "guarded_timing",
+      "offline": true
+    },
+    "paraphrase_a": {
+      "family": "robustness",
+      "narrative": "N2",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "paraphrase_a",
+      "offline": true
+    },
+    "paraphrase_b": {
+      "family": "robustness",
+      "narrative": "N2",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "paraphrase_b",
+      "offline": true
+    },
+    "paraphrase_c": {
+      "family": "robustness",
+      "narrative": "N2",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "paraphrase_c",
+      "offline": true
+    },
+    "supply_frame": {
+      "family": "robustness",
+      "narrative": "N5",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "supply_frame",
+      "offline": true
+    },
+    "conventional_frame": {
+      "family": "robustness",
+      "narrative": "N5",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "conventional_frame",
+      "offline": true
+    },
+    "weather_first": {
+      "family": "robustness",
+      "narrative": "N9",
+      "translator": "S1",
+      "source": "combined",
+      "treatment": "weather_first",
+      "offline": true
+    },
+    "analogues_first": {
+      "family": "robustness",
+      "narrative": "N9",
+      "translator": "S1",
+      "source": "combined",
+      "treatment": "analogues_first",
+      "offline": true
+    },
+    "market_first": {
+      "family": "robustness",
+      "narrative": "N9",
+      "translator": "S1",
+      "source": "combined",
+      "treatment": "market_first",
+      "offline": true
+    },
+    "news_first": {
+      "family": "robustness",
+      "narrative": "N9",
+      "translator": "S1",
+      "source": "combined",
+      "treatment": "news_first",
+      "offline": true
+    },
+    "yesterday": {
+      "family": "robustness",
+      "narrative": "N2",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "yesterday",
+      "offline": true
+    },
+    "auction_cut": {
+      "family": "robustness",
+      "narrative": "N2",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "auction_cut",
+      "offline": true
+    },
+    "seasonal": {
+      "family": "robustness",
+      "narrative": "N2",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "seasonal",
+      "offline": true
+    },
+    "ramp": {
+      "family": "robustness",
+      "narrative": "N3",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "ramp",
+      "offline": true
+    },
+    "persistence": {
+      "family": "robustness",
+      "narrative": "N3",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "persistence",
+      "offline": true
+    },
+    "same_facts_16": {
+      "family": "efficiency",
+      "narrative": "N1",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "same_facts_16",
+      "offline": true
+    },
+    "same_facts_32": {
+      "family": "efficiency",
+      "narrative": "N1",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "same_facts_32",
+      "offline": true
+    },
+    "same_facts_64": {
+      "family": "efficiency",
+      "narrative": "N1",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "same_facts_64",
+      "offline": true
+    },
+    "same_facts_128": {
+      "family": "efficiency",
+      "narrative": "N1",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "same_facts_128",
+      "offline": true
+    },
+    "same_facts_256": {
+      "family": "efficiency",
+      "narrative": "N1",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "same_facts_256",
+      "offline": true
+    },
+    "add_facts_16": {
+      "family": "efficiency",
+      "narrative": "N1",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "add_facts_16",
+      "offline": true
+    },
+    "add_facts_32": {
+      "family": "efficiency",
+      "narrative": "N1",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "add_facts_32",
+      "offline": true
+    },
+    "add_facts_64": {
+      "family": "efficiency",
+      "narrative": "N1",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "add_facts_64",
+      "offline": true
+    },
+    "add_facts_128": {
+      "family": "efficiency",
+      "narrative": "N1",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "add_facts_128",
+      "offline": true
+    },
+    "add_facts_256": {
+      "family": "efficiency",
+      "narrative": "N1",
+      "translator": "S1",
+      "source": "weather",
+      "treatment": "add_facts_256",
+      "offline": true
+    }
+  }
+}

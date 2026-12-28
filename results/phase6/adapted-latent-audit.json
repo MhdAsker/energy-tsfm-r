@@ -1,0 +1,9 @@
+{
+  "native_weights_updated": false,
+  "external_head_parameters": 42855,
+  "native_public_embed_accepts_text": false,
+  "internal_text_probe": true,
+  "native_context_matches_a06_cache": true,
+  "controlled_reference": "same_window_no_text",
+  "interpretation": "Price context holds the A06 head input semantics constant. A directional spread hypothesis maps to a same-sign scenario for price at fixed auction."
+}

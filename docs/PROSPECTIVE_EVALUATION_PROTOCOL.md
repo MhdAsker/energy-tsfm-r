@@ -47,3 +47,13 @@ motivates a material configuration change, version the challenger and evaluate
 it on a new prospective interval. Training labels from earlier in the prospective
 year require a separately defined online-update policy and explicit model lineage.
 Draw no confirmatory conclusion from the 2026 backtest.
+
+## Phase 6 freeze for 2027
+
+The independent issue window is 1 January 2027 00:00 UTC through 1 January 2028 00:00 UTC, end exclusive. Use every eligible 60-minute-ahead German quarter-hour delivery with the known auction anchor. The operational reference remains the Phase 5A day-ahead forecast. Keep A06, B5 and exact native S0 as locked references. The principal numerical research test is B5 against A06. Preserve the one-quarter target, 288 released context quarters and 208-quarter native path.
+
+Run the validation-locked duration-aware target statement, the evidence-constrained S4 policy and the conditional historical-median waypoint in shadow mode. An abstention uses the same native no-text forecast at that issue. Compare each shadow text strategy with native S0 on every eligible issue and show the separate statement-active denominator. Compare the analogue waypoint against B5 on the same issues as an architectural control. The Phase 5B revision waypoint can remain an audit control for a resource-limited subset. Offline perturbations are excluded from this ledger.
+
+Prespecify paired median forecast MAE as the primary endpoint. Lock the seven-day block interval, diagnostic three-, 14- and 28-day blocks, daily HAC statistic and Holm adjustment for the text family. Secondary endpoints are signed bias, pinball loss, interval coverage, extreme-error behavior, abstention coverage and realized compute cost. News stays a prospective evidence collection activity until qualification produces at least 25 matched issues and five distinct operational events under the point-in-time contract. Findings from any new news branch use a separate locked forecast protocol.
+
+The machine-readable Phase 6 freeze records the configured hypotheses, checkpoint identities and selections. Hard failures and unavailable sources remain part of the denominator and coverage report. The phase neither reads nor scores any 2027 outcomes.

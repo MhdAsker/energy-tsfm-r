@@ -2,7 +2,7 @@
 
 Research code and results for **German quarter-hour electricity-price forecasting** at a 60-minute lead. The project tests frozen time-series foundation models, compact energy adaptation, historical analogue retrieval, adaptive ensembles, and native Chronos-3 text steering against the published day-ahead price.
 
-**Current finding through Phase 5B.** Fixed numerical retrieval reduced the adapted model’s MAE by **1.20 €/MWh** on **32,840 eligible 2026 products**. A simple delayed-error ensemble had the lowest census MAE at **36.52 €/MWh**, compared with **36.81** for day-ahead, but the improvement did not survive the multiple-comparison and block-length checks. Day-ahead remains the selected reference. Native text steering ran successfully and produced higher errors than the stronger numerical references. All 2026 findings are exploratory and retrospective. The independent 2027 period is reserved for confirmation.
+**Current finding through Phase 6.** Fixed numerical retrieval reduced the adapted model’s MAE by **1.20 €/MWh** on **32,840 eligible 2026 products**. A simple delayed-error ensemble had the lowest census MAE at **36.52 €/MWh**, compared with **36.81** for day-ahead, but the improvement did not survive the multiple-comparison and block-length checks. Day-ahead remains the selected reference. Supported native weather statements improved on the original text adapter, and none of the locked text strategies reliably improved the market forecasts. All 2026 findings are exploratory and retrospective. The independent 2027 period is reserved for confirmation.
 
 ## Results at a glance
 
@@ -15,6 +15,7 @@ Research code and results for **German quarter-hour electricity-price forecastin
 | 5 · Adaptive fusion | 221 matched, 618 probe, 3,297 archive products | The 25-parameter regime gate G10 scored **33.32 / 34.56 / 38.15** MAE on those three sets. Equal weights reached **32.56** on the matched set. The error-only adaptive ensemble reached **36.93** on the archive versus **37.15** for day-ahead. | [Report](reports/PHASE_5_RESULTS.md) · [Tables](results/phase5/) |
 | 5A · Census backtest | 32,840 eligible 2026 products | Fixed retrieval B5 scored **36.92** versus **38.13** for A06. Paired MAE change **−1.20** (95% seven-day block CI **−1.44 to −0.98**, Holm-adjusted **p < 0.001**). | [Report](reports/PHASE_5A_RESULTS.md) · [Tables](results/phase5a/) |
 | 5B · Weather and native text | 120 representative and 32 event-enriched 2026 products, plus a numerical weather census | Analogue text scored **39.97** versus **34.16** for fixed numerical retrieval and **32.98** for day-ahead on the 120 representative products. The validation-selected text correction raised MAE by **0.90**. | [Report](reports/PHASE_5B_RESULTS.md) · [Tables](results/phase5b/) |
+| 6 · Contextual steering and robustness | 14 synthetic cases, 32 core validation issues, and up to 224 retrospective products | Supported weather text scored **43.07**, the original weather-text adapter **53.66**, and native no text **36.07** on the 120 representative products. A same-neighbor numerical retrieval comparison scored **32.45** versus **36.01** for the selected analogue waypoint. | [Report](reports/PHASE_6_RESULTS.md) · [Tables](results/phase6/) · [Protocol](docs/TEXT_STEERING_RESEARCH_PROTOCOL.md) |
 
 Error metrics are in €/MWh. Each comparison uses matched observations within the stated evaluation set. Sampled and census scores have different denominators.
 
@@ -59,6 +60,10 @@ The native study used **264** historical briefs across development, validation, 
 - **Compute.** The 2,328 native forecast computations took **28.7 minutes** of recorded batch time on four CPU threads. In 2026, analogue text took **1.29 s per product**, compared with **0.017 s** without text. Paid translation and inference API charges were **$0**.
 
 [Text and news ablations](reports/TEXT_AND_NEWS_ABLATIONS.md) · [Native methodology](docs/TEXT_STEERING_METHODOLOGY.md) · [News source audit](docs/NEWS_SOURCE_AUDIT.md) · [All published result tables](results/)
+
+## Phase 6 · Contextual steering and robustness
+
+On the 120 representative 2026 products, the duration-aware weather translation improved on the Phase 5B adapter by **10.59 €/MWh** (95% seven-day paired interval **−17.56 to −3.43**) and raised MAE by **7.00** versus native no text. Direct numerical retrieval beat the selected analogue waypoint by **3.56 €/MWh** using the same weighted neighbors (95% interval **1.25 to 5.94**, adjusted **p=0.019**). Equivalent paraphrases produced an average within-issue forecast standard deviation of **8.11 €/MWh** on the 12-product robustness panel. [Phase 6 results](reports/PHASE_6_RESULTS.md) · [Result tables and verification](results/phase6/) · [Native translation audit](docs/NATIVE_TRANSLATION_AUDIT.md)
 
 ## Data and information boundary
 

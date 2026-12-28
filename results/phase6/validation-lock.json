@@ -1,0 +1,40 @@
+{
+  "validation_n": 24,
+  "validation_mae": {
+    "A06": 25.749799552957217,
+    "B5": 25.155733109811944,
+    "DA": 26.81833333333333,
+    "S0": 26.52328375061353,
+    "analogue_compact": 36.95731371243794,
+    "analogue_detailed": 48.23580501874289,
+    "analogue_numeric": 25.465833333333336,
+    "analogue_original": 26.2523812631766,
+    "analogue_uncertain": 28.855357178052262,
+    "analogue_waypoint": 25.08426970442136,
+    "briefing": 70.6692350212733,
+    "compact": 33.63148441871008,
+    "constrained": 31.132949937780698,
+    "directional": 37.21295396586259,
+    "economic": 43.97962023854256,
+    "factual": 37.55012533167998,
+    "llm": 29.446348951260248,
+    "phase5b": 43.76281144519647,
+    "temporal": 39.87171613276005,
+    "uncertainty": 45.73139928132295,
+    "vocab_duration": 31.35457212070624,
+    "vocab_quarter": 34.33018190006415
+  },
+  "vocabulary": "vocab_duration",
+  "analogue": "analogue_waypoint",
+  "expansion": [
+    "analogue_waypoint",
+    "constrained"
+  ],
+  "adapted": {
+    "arm": "analogue_waypoint",
+    "weight": 0.25,
+    "validation_mae": 25.29511611501376
+  },
+  "locked_before_scoring_2026": true,
+  "uses_2027_targets": false
+}

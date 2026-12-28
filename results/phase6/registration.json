@@ -1,0 +1,8 @@
+{
+  "phase5a_identity": "f8f80dd78ad2937b1685a4579490d41146dce4d3575e03522fc501b371bad889",
+  "phase5b_sample_sha256": "669804cdf094d9b5ae43a6385b551a8d17577cbe78321ed8d86b8b47e6631ffe",
+  "protocol_sha256": "bafb351158c22902e76c2100090fa1210df66afa0904873bd9e9d9b77ecbf868",
+  "source_evidence_sha256": "8e8bfc0cd825a31ba52d862340be3aa8613319ffb2c8fd4b5738e7f13f0abc20",
+  "n": 336,
+  "uses_2027_targets": false
+}

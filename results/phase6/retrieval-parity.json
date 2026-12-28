@@ -1,0 +1,8 @@
+{
+  "queries": 336,
+  "neighbor_references": 16800,
+  "saved_weighted_quantiles_reproduced": true,
+  "residual_strength": 0.1,
+  "missing_residual_policy": "Zero contribution at the original weight",
+  "mean_residual_supported_weight": 0.9999958473656859
+}

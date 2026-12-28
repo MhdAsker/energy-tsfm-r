@@ -1,0 +1,5 @@
+location,n,latest,previous,yesterday,auction,median_archive_gap,median_issue_age,p90_issue_age
+east_onshore,32840,32840,17520,32840,32840,72.0,35.5,65.0
+north_onshore,32840,32840,17520,32840,32840,72.0,35.5,65.0
+north_sea,32840,32840,17520,32840,32840,72.0,35.5,65.0
+south,32840,32840,17520,32840,32840,72.0,35.5,65.0

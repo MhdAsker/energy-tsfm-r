@@ -1,0 +1,12 @@
+{
+  "phase5a_baseline_unchanged": true,
+  "phase5b_baseline_exact": true,
+  "phase5b_no_text_reproduced_n": 192,
+  "phase5b_no_text_max_absolute_difference": 1.71661376953125e-05,
+  "point_in_time_replay_passes": true,
+  "new_native_statement_intervals": 1201,
+  "inherited_statement_intervals": 536,
+  "offline_forecasting_rows": 528,
+  "retrospective_issued_rows": 4016,
+  "uses_2027_targets": false
+}

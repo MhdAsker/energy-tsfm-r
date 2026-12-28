@@ -1,0 +1,15 @@
+{
+  "historical_documents": 24,
+  "historical_distinct_operational_events": 6,
+  "historical_matched_operational_events": 0,
+  "phase6_observed_versions": 85,
+  "genuinely_new_versions": 22,
+  "cumulative_distinct_versions": 125,
+  "cumulative_sources": {
+    "dwd_cap": 62,
+    "webware": 40,
+    "smard": 23
+  },
+  "historical_effect_estimable": false,
+  "collects_2027_forecast_outcomes": false
+}

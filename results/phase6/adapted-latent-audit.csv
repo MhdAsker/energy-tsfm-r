@@ -1,0 +1,9 @@
+partition,arm,n,mae,mean_latent_change
+evaluation,A06_exact,16,28.548428915143017,9.013005
+evaluation,analogue_target_text,16,29.09380063056946,0.0
+evaluation,same_window_no_text,16,29.09380063056946,0.0
+evaluation,weather_target_text,16,28.987541821002964,2.1657877
+validation,A06_exact,12,38.09380696843068,8.016822
+validation,analogue_target_text,12,40.362465959091985,1.2033838
+validation,same_window_no_text,12,40.14066801597675,0.0
+validation,weather_target_text,12,37.7670117927591,6.097014

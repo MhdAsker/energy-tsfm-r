@@ -1,0 +1,7 @@
+partition,phase6_cohort,n,validation_panel,diagnostic_panel
+development,representative,24,8,0
+evaluation,event_enriched,32,0,0
+evaluation,expansion,72,0,0
+evaluation,representative,120,0,0
+validation,event_enriched,24,8,4
+validation,representative,64,24,8

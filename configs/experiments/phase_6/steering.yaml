@@ -1,0 +1,28 @@
+seed: 620261228
+context_quarters: 288
+prediction_quarters: 208
+batch_size: 12
+torch_threads: 4
+synthetic_repeats: 2
+development_n: 8
+validation_representative_n: 24
+validation_enriched_n: 8
+validation_diagnostic_n: 12
+expanded_representative_n: 72
+bootstrap_draws: 2000
+bootstrap_days: [3, 7, 14, 28]
+encoder_repo: Qwen/Qwen3-Embedding-0.6B
+encoder_revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+local_translator_repo: Qwen/Qwen2.5-0.5B-Instruct
+local_translator_revision: 7ae557604adf67be50417f59c2c2f167def9a775
+primary_comparisons:
+  - [vocabulary, S0]
+  - [constrained, S0]
+  - [compact, S0]
+  - [uncertainty, S0]
+  - [analogue, S0]
+  - [analogue, B5]
+  - [llm, vocabulary]
+  - [adapted_correction, A06]
+adapted_weight_grid: [0.0, 0.1, 0.25]
+maximum_promoted_for_expansion: 2

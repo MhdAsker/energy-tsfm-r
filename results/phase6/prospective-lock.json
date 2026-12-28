@@ -1,0 +1,96 @@
+{
+  "issue_start_inclusive": "2027-01-01T00:00:00Z",
+  "issue_end_exclusive": "2028-01-01T00:00:00Z",
+  "target": "German quarter-hour ID-AEP in EUR/MWh at 60 minutes",
+  "context_quarters": 288,
+  "prediction_quarters": 208,
+  "operational_reference": "Phase 5A day-ahead",
+  "reference_arms": [
+    "DA",
+    "A06",
+    "B5",
+    "S0"
+  ],
+  "shadow_only": {
+    "vocab_duration": {
+      "family": "translator",
+      "narrative": "N10",
+      "translator": "S2",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "constrained": {
+      "family": "translator",
+      "narrative": "N10",
+      "translator": "S4",
+      "source": "weather",
+      "treatment": "",
+      "offline": false
+    },
+    "analogue_waypoint": {
+      "family": "retrieval",
+      "narrative": "N10",
+      "translator": "S2",
+      "source": "analogue",
+      "treatment": "retrieved_target",
+      "offline": false
+    }
+  },
+  "primary_contrasts": [
+    [
+      "B5",
+      "A06"
+    ],
+    [
+      "vocab_duration",
+      "S0"
+    ],
+    [
+      "constrained",
+      "S0"
+    ],
+    [
+      "analogue_waypoint",
+      "S0"
+    ],
+    [
+      "analogue_waypoint",
+      "B5"
+    ]
+  ],
+  "cohorts": [
+    "unconditional_eligible",
+    "statement_active",
+    "wind_revision",
+    "solar_revision"
+  ],
+  "primary_score": "paired median-forecast MAE",
+  "primary_block_days": 7,
+  "sensitivity_block_days": [
+    3,
+    7,
+    14,
+    28
+  ],
+  "bootstrap_draws": 2000,
+  "inference": "daily HAC, Holm adjustment in text family",
+  "baseline_identity": "f8f80dd78ad2937b1685a4579490d41146dce4d3575e03522fc501b371bad889",
+  "chronos_checkpoint": {
+    "repo": "amazon/chronos-3-mini",
+    "revision": "beab35ff4ac40b6a0c1c814cc2911c87af64cc2f",
+    "max_context": 32768,
+    "license": "Apache-2.0",
+    "cutoff": "2025-01-15"
+  },
+  "chronos_package": "3.0.0",
+  "encoder_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "registered_market_recipe_identity": "bafb351158c22902e76c2100090fa1210df66afa0904873bd9e9d9b77ecbf868",
+  "native_text_version": 1,
+  "historical_news_training_allowed": false,
+  "collection_only_news_qualification": {
+    "matched_issues": 25,
+    "distinct_events": 5
+  },
+  "observed_2027_targets": 0
+}
