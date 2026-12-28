@@ -1,0 +1,13 @@
+split,control,origins,covered,distinct_docs
+train_query,relevant,345,0,0
+train_query,irrelevant,345,0,0
+train_query,shuffled,345,0,0
+validation_query,relevant,713,0,0
+validation_query,irrelevant,713,29,2
+validation_query,shuffled,713,29,2
+evaluation_query,relevant,221,53,7
+evaluation_query,irrelevant,221,51,7
+evaluation_query,shuffled,221,78,14
+census_probe,relevant,618,149,7
+census_probe,irrelevant,618,147,7
+census_probe,shuffled,618,222,14

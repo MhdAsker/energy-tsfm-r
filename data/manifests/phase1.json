@@ -1,0 +1,49 @@
+{
+  "manifest_version": 1,
+  "created_at_utc": "2026-12-25T00:00:00Z",
+  "project": "energy-tsfm-r",
+  "empirical_only": true,
+  "datasets": [
+    {
+      "name": "market_panel",
+      "path": "data/processed/market_panel.parquet",
+      "sha256": "1aff13ce8a3b5cc4ebfab94ec8b4302d5c7a892e1a84818701dfefeebdda5343",
+      "rows": 139584,
+      "delivery_start_utc_min": "2022-12-31T23:00:00Z",
+      "delivery_start_utc_max": "2026-12-24T22:45:00Z",
+      "source": "read-only reuse from adaptive_switching Phase 6",
+      "availability_confidence": "conservatively_reconstructed",
+      "is_synthetic": false
+    },
+    {
+      "name": "weather_runs",
+      "path": "data/processed/weather_runs.parquet",
+      "sha256": "e5ead6299a26ab8b0c38e3d6d13c83e1245ce9814d390b96489ebc61ac4ed066",
+      "rows": 162240,
+      "model_runs": 338,
+      "locations": 4,
+      "valid_hour_utc_min": "2024-03-16T00:00:00Z",
+      "valid_hour_utc_max": "2026-12-26T23:00:00Z",
+      "source": "Open-Meteo Single Runs / ECMWF IFS",
+      "availability_confidence": "conservatively_reconstructed",
+      "is_synthetic": false
+    },
+    {
+      "name": "idaep_observations_canonical",
+      "path": "data/processed/idaep_observations.parquet",
+      "sha256": "fefb23799d10e53d32439cd295af27fa9cdf0c38cb8210809d89db5cf7519b1c",
+      "rows": 139584,
+      "source": "canonical projection of verified market_panel",
+      "availability_confidence": "conservatively_reconstructed",
+      "is_synthetic": false
+    }
+  ],
+  "excluded_from_principal_experiments": [
+    "ENTSO-E historical load and renewable forecasts without original vintages",
+    "realized generation used as a forecast substitute",
+    "EPEX continuous trades, ID1, ID3, auctions and order books not licensed",
+    "retrospective news or market documents without historical availability",
+    "all synthetic observations"
+  ]
+}
+

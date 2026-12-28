@@ -1,0 +1,13 @@
+seed: 20261225
+evaluation_cutoff: "2026-01-01T00:00:00Z"
+evaluation_end: "2027-01-01T00:00:00Z"
+lead_minutes: 60
+retrieval_batch: 96
+zero_shot_batch: 12
+zero_shot_threads: 4
+zero_shot_delivery_bands: 4
+bootstrap_draws: 2000
+bootstrap_days: [3, 7, 14, 28]
+relevance_thresholds: [0.45, 0.50, 0.55, 0.60]
+shrinkage_grid: [0.0, 0.10, 0.25, 0.50, 0.75, 1.0]
+risk_quantiles: [0.70, 0.85]

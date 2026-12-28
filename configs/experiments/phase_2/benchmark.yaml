@@ -1,0 +1,47 @@
+seed: 20261225
+quantiles: [0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95]
+horizons: [15, 30, 60, 120]
+primary_horizon: 60
+context_lengths: [96, 288, 672, 1344, 2880, 8640]
+production_contexts: [96, 288]
+batch: 32
+threads: 4
+selection_rows: 48
+evaluation_stride: 149
+secondary_stride: 503
+models:
+  chronos2:
+    repo: amazon/chronos-2
+    revision: 915ec4364a8c2ad819c5cbfaf17fb092943969b0
+    max_context: 8192
+    license: Apache-2.0
+    cutoff: null
+  chronos3:
+    repo: amazon/chronos-3-mini
+    revision: beab35ff4ac40b6a0c1c814cc2911c87af64cc2f
+    max_context: 32768
+    license: Apache-2.0
+    cutoff: '2025-01-15'
+  bolt:
+    repo: amazon/chronos-bolt-mini
+    revision: 45d786f01ea3f5a3aa89da750b4ffc276122e111
+    max_context: 2048
+    license: Apache-2.0
+    cutoff: null
+experiments:
+  E01: [daily, direct, F0]
+  E02: [auction, direct, F2]
+  E03: [ridge, spread, F4]
+  E04: [xgb, direct, F4]
+  E05: [xgb, spread, F4]
+  E06: [chronos2, direct, F0]
+  E07: [chronos2, direct, F4]
+  E08: [chronos2, spread, F4]
+  E09: [chronos3, direct, F0]
+  E10: [chronos3, direct, F4]
+  E11: [chronos3, spread, F4]
+  E13: [delayed, direct, F0]
+  E14: [weekly, direct, F0]
+  E15: [median, direct, F0]
+  E16: [fourier, direct, F0]
+  E17: [bolt, direct, F0]

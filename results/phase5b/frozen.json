@@ -1,0 +1,72 @@
+{
+  "promoted_native_arms": [
+    "T08",
+    "T04"
+  ],
+  "validation_representative_n": 64,
+  "validation_mae": {
+    "B5": 23.618106083893228,
+    "A06": 24.399173266934234,
+    "T00": 25.057812499999997,
+    "T01": 25.057812499999997,
+    "T12": 25.179398212581873,
+    "T08": 25.571530588455502,
+    "T02": 26.185128587856887,
+    "T04": 30.27702036261558,
+    "T07": 37.98032108582556,
+    "T06": 41.054660955034194,
+    "T13": 43.98389931365847,
+    "T05": 46.174719787463545,
+    "T03": 53.707491117715826,
+    "T03L": 57.09309704005717
+  },
+  "fixed_correction": {
+    "arm": "T08",
+    "weight": 0.25,
+    "validation_mae": 24.85379494200461
+  },
+  "correction_trials": [
+    {
+      "arm": "T08",
+      "weight": 0.0,
+      "validation_mae": 25.0578125
+    },
+    {
+      "arm": "T08",
+      "weight": 0.1,
+      "validation_mae": 24.96511551765725
+    },
+    {
+      "arm": "T08",
+      "weight": 0.25,
+      "validation_mae": 24.85379494200461
+    },
+    {
+      "arm": "T08",
+      "weight": 0.5,
+      "validation_mae": 25.18709024330601
+    },
+    {
+      "arm": "T04",
+      "weight": 0.0,
+      "validation_mae": 25.0578125
+    },
+    {
+      "arm": "T04",
+      "weight": 0.1,
+      "validation_mae": 25.51107154842466
+    },
+    {
+      "arm": "T04",
+      "weight": 0.25,
+      "validation_mae": 26.411842950265857
+    },
+    {
+      "arm": "T04",
+      "weight": 0.5,
+      "validation_mae": 28.28355068590492
+    }
+  ],
+  "external_information": "coverage-limited",
+  "selection_uses_2026": false
+}

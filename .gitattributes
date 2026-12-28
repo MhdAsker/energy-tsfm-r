@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# These source files are checked by byte hash when reopening experiment caches.
+scripts/phase3_data.py -text
+src/energy_tsfm_r/data/features/adaptation.py -text
+src/energy_tsfm_r/data/features/forecasting.py -text

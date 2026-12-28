@@ -1,0 +1,17 @@
+project: energy-tsfm-r
+timezone: Europe/Berlin
+frequency: 15min
+forecast_horizons_minutes: [15, 30, 60, 120]
+primary_horizon_minutes: 60
+target: idaep_minus_day_ahead
+target_release_rule: start_of_berlin_d_plus_2
+weather_dissemination_hours: 8
+context_lengths_hours: [6, 24, 72, 168, 336]
+splits:
+  development: ["2023-01-01T00:00:00Z", "2025-01-01T00:00:00Z"]
+  validation: ["2025-01-01T00:00:00Z", "2026-01-01T00:00:00Z"]
+  evaluation: ["2026-01-01T00:00:00Z", "2027-01-01T00:00:00Z"]
+  prospective: ["2027-01-01T00:00:00Z", null]
+embargo: 14d
+seed: 20261225
+

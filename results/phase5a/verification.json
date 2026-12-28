@@ -1,0 +1,9 @@
+{
+  "genuine_available": 34368,
+  "evaluated": 32840,
+  "exact_f2_n": 1641,
+  "core_coverage_pct": 100.0,
+  "exploratory_2026": true,
+  "stratified_exact_f2_n": 1428,
+  "checked_neighbor_ids": 525440
+}

@@ -1,0 +1,6 @@
+feature,mean_abs_group_integrated_gradient,cyclic_permutation_mae_change
+pretrained representation,36.1277961730957,1.2462767922244424
+calendar,11.994219779968262,0.20549612976306975
+day-ahead and historical spreads,70.47270202636719,2.5034336917672064
+forecast weather,15.528057098388672,-0.43709569171678453
+released market history and age,30.790712356567383,0.515066336961084

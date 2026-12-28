@@ -1,0 +1,14 @@
+{
+  "verified_unique_briefings": 264,
+  "verified_native_statements": 1639,
+  "deterministic_translation_total_seconds": 0.2100781959015876,
+  "deterministic_translation_mean_seconds": 0.000128174616169364,
+  "free_form_translator_calls": 0,
+  "phase5a_baseline_unchanged": true,
+  "rewind_hides_later_targets": true,
+  "forecast_arm_status": {
+    "T09": "data-limited: no eligible historical operational sample",
+    "T10": "data-limited: no eligible historical operational sample",
+    "T11": "data-limited: no eligible historical operational sample"
+  }
+}

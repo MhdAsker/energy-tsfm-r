@@ -1,0 +1,18 @@
+seed: 20261225
+stride: 13
+validation_stride: 47
+training_stride: 97
+lead: 60
+contexts: [24, 96, 288, 672, 1344]
+context_default: 288
+continuation: 4
+counts: [1, 3, 5, 10, 20, 50]
+separation_hours: 36
+blend_weights: [0.0, 0.1, 0.25, 0.5]
+temperatures: [0.25, 0.75, 1.5]
+hybrid_weights: [[0.50, 0.35, 0.15], [0.20, 0.60, 0.20], [0.70, 0.20, 0.10]]
+residual_first_fold: '2023-07-01T00:00:00Z'
+metric_cutoff: '2025-01-01T00:00:00Z'
+confidence_quantile: 0.90
+document_recent_days: 14
+minimum_document_origins: 25

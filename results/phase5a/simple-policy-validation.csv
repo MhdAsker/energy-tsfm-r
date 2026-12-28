@@ -1,0 +1,13 @@
+arm,validation_mae,recipe
+C_a06_constant,30.455620015058976,"{""basis"": ""a06"", ""condition"": ""constant"", ""thresholds"": null, ""strength"": [0.5], ""risk_quantile"": null}"
+C_a06_regime,30.4016351432838,"{""basis"": ""a06"", ""condition"": ""regime"", ""thresholds"": null, ""strength"": [0.0, 0.1, 0.75, 0.5, 0.5, 0.5, 0.5], ""risk_quantile"": null}"
+C_a06_risk,30.455620015058976,"{""basis"": ""a06"", ""condition"": ""risk"", ""thresholds"": [140.41296768188477, 0.23145989933861366, 53.067913491509564], ""strength"": [0.5, 0.5], ""risk_quantile"": 0.7}"
+C_a06_risk,30.430650806375585,"{""basis"": ""a06"", ""condition"": ""risk"", ""thresholds"": [153.869065284729, 0.2909832367362539, 73.20729132837872], ""strength"": [0.5, 0.75], ""risk_quantile"": 0.85}"
+C_fixed_constant,30.144692341514663,"{""basis"": ""fixed"", ""condition"": ""constant"", ""thresholds"": null, ""strength"": [1.0], ""risk_quantile"": null}"
+C_fixed_regime,30.100542194684245,"{""basis"": ""fixed"", ""condition"": ""regime"", ""thresholds"": null, ""strength"": [0.1, 0.5, 1.0, 1.0, 1.0, 0.75, 0.75], ""risk_quantile"": null}"
+C_fixed_risk,30.102641181776274,"{""basis"": ""fixed"", ""condition"": ""risk"", ""thresholds"": [140.41296768188477, 0.23145989933861366, 53.067913491509564], ""strength"": [0.75, 1.0], ""risk_quantile"": 0.7}"
+C_fixed_risk,30.10460021354203,"{""basis"": ""fixed"", ""condition"": ""risk"", ""thresholds"": [153.869065284729, 0.2909832367362539, 73.20729132837872], ""strength"": [0.75, 1.0], ""risk_quantile"": 0.85}"
+C_relevance,30.187624139600658,probability >= 0.45
+C_relevance,30.239426462420564,probability >= 0.5
+C_relevance,30.49321030855727,probability >= 0.55
+C_relevance,30.851544946157315,probability >= 0.6

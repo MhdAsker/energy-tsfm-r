@@ -1,0 +1,4 @@
+partition,n,operational,background,operational_source_ids,minimum_operational_coverage_met
+development,24,0,0,0,False
+evaluation,152,0,61,0,False
+validation,88,0,6,0,False

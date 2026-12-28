@@ -1,0 +1,9 @@
+# Document retrieval
+
+Phase 4 separates versioned operational notices from editorial electricity-market documents. The loader preserves source ID, revision, URL, publication and availability UTC, title, region, event intervals, notice status, recoverable capacity and provenance. Public metadata and raw local receipts retain source lineage. Unknown quantities stay missing.
+
+BM25 is the executable text baseline. It tokenizes the visible titles and permitted excerpts, ranks the latest non-withdrawn versions within 14 days, and filters to Germany and EU market scope. The deterministic bilingual query uses general grid and renewable terms and can add storm terms from issue-visible wind forecasts. Each result includes relevance, age, publication timestamp and the original source link. Irrelevant controls draw zero lexical-relevance records when available. Shuffled controls draw from that same issue-visible candidate set. Empty retrieval is reported explicitly.
+
+Structured fusion can summarize event count, earliest age, maximum BM25 relevance, active events, known cumulative unavailable MW and category diversity. The additive ridge correction uses only chronological A06 errors as labels. It requires at least 25 covered query origins and five distinct documents in each chronological partition before fitting, with zero permitted as the validation-selected blend. The absence of eligible evidence preserves the underlying forecast. The diagnostics expose document-only and dual forecasts when the fitting conditions are met.
+
+The multilingual E5 and reciprocal-rank fusion pilot scores the same issue-filtered pool as BM25 and records separate semantic, lexical and fused scores. The pilot evaluates ranked document relevance. Native Chronos forecast text augmentation requires reliable text vintages over development and evaluation. The public acquisition and actual experiment status are in the [corpus audit](../reports/DOCUMENT_CORPUS_AUDIT.md).

@@ -1,0 +1,20 @@
+{
+  "baseline_sha256": "f8f80dd78ad2937b1685a4579490d41146dce4d3575e03522fc501b371bad889",
+  "config_sha256": "0e4842e96e154c8a6260b900d0b3920c8d57a59f20fef655ac649aeb943757ba",
+  "weather_sha256": "e5ead6299a26ab8b0c38e3d6d13c83e1245ce9814d390b96489ebc61ac4ed066",
+  "source_rows": 162240,
+  "sites": [
+    "east_onshore",
+    "north_onshore",
+    "north_sea",
+    "south"
+  ],
+  "source_cycles": 338,
+  "wind_and_solar_revision_thresholds": {
+    "wind_revision": 3.355,
+    "solar_revision": 166.0
+  },
+  "eligible_weather_origins": 37531,
+  "published_market_briefings": 264,
+  "elapsed_seconds": 10.8653750999365
+}

@@ -1,0 +1,18 @@
+{
+  "rows": 0,
+  "status": "No genuine timestamped historical corpus acquired; text RAG disabled",
+  "fields": [
+    "document_id",
+    "source_publication_time_utc",
+    "available_at_utc",
+    "source_url",
+    "title",
+    "text_or_excerpt",
+    "region",
+    "market_component",
+    "revision_id",
+    "source",
+    "license_constraints"
+  ]
+}
+

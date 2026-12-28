@@ -1,0 +1,15 @@
+{
+  "historical_records": 24,
+  "historical_source_counts": {
+    "smard": 18,
+    "webware": 6
+  },
+  "historical_unique_operational_events": 6,
+  "historical_editorial_clusters": 18,
+  "prospective_distinct_versions": 103,
+  "prospective_sources": {
+    "webware": 40,
+    "dwd_cap": 40,
+    "smard": 23
+  }
+}

@@ -1,0 +1,12 @@
+partition,sample,n
+development,representative,24
+evaluation,known_auction_tail,8
+evaluation,representative,120
+evaluation,solar_revision,8
+evaluation,wind_revision,8
+evaluation,wind_turn_or_front,8
+validation,known_auction_tail,6
+validation,representative,64
+validation,solar_revision,6
+validation,wind_revision,6
+validation,wind_turn_or_front,6

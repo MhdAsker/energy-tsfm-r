@@ -1,0 +1,19 @@
+sources:
+  smard:
+    urls:
+      - https://www.smard.de/service/rss/de/feed.rss
+      - https://www.smard.de/service/rss/en/feed.rss
+    license: headline metadata and source links
+    reliability: Bundesnetzagentur official electricity-market feed
+  webware:
+    urls:
+      - https://platform.inside-information.de/de/site/index?page=1
+      - https://platform.inside-information.de/de/site/index?page=2
+    license: public operational bulletin facts and source links
+    reliability: approved publication platform and named electricity operators
+  dwd_cap:
+    urls:
+      - https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_EVENT_STAT/Z_CAP_C_EDZW_LATEST_PVW_STATUS_PREMIUMEVENT_COMMUNEUNION_DE.zip
+    license: DWD open data with source attribution
+    reliability: official German weather warning issuer
+minimum_poll_seconds: 900

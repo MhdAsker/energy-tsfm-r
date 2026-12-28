@@ -1,0 +1,20 @@
+seed: 20261225
+regime_fit_cutoff: "2024-07-01T00:00:00Z"
+validation_start: "2025-01-01T00:00:00Z"
+evaluation_start: "2026-01-01T00:00:00Z"
+prospective_start: "2027-01-01T00:00:00Z"
+regime_states: 4
+state_step_hours: 3.25
+separation_hours: 36
+retrieval_counts: [20, 50]
+decays: [0.96, 0.99]
+error_temperatures: [8, 20, 50]
+fixed_share: 0.01
+smooth_values: [0.0, 0.35, 0.70]
+switch_penalties: [0.0, 0.10, 0.30]
+dwell_issues: [1, 4]
+drift_percentiles: [0.90, 0.95]
+epochs: 85
+gate_lr: 0.025
+gate_l2: 0.015
+online_refit_months: [4, 7, 10]

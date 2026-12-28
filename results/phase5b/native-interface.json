@@ -1,0 +1,15 @@
+{
+  "model": {
+    "repo": "amazon/chronos-3-mini",
+    "revision": "beab35ff4ac40b6a0c1c814cc2911c87af64cc2f",
+    "max_context": 32768,
+    "license": "Apache-2.0",
+    "cutoff": "2025-01-15"
+  },
+  "text_version": 1,
+  "text_encoder_model": "Qwen/Qwen3-Embedding-0.6B",
+  "text_encoder_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "interface": "Chronos3Pipeline.predict_df(..., text=ForecastTexts)",
+  "target": "ID-AEP minus day-ahead, EUR/MWh; direct native inference",
+  "encoder_snapshot_bytes": 1207469921
+}
