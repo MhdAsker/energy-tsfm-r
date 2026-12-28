@@ -1,0 +1,26 @@
+reference_commit: '0017430'
+compound_zip_sha256: c130e35c463808175f89526c90631af25fd385c3da827c1acc5666ea1ecf5339
+context_quarters: 288
+path_quarters: {D1_1800: 288, H60: 208}
+batch_size: 12
+seed: 720261228
+bootstrap_draws: 10000
+training_end_utc: '2026-01-01T00:00:00Z'
+validation_start_utc: '2025-01-01T00:00:00Z'
+retrieval_neighbors: 50
+retrieval_temperature: 0.25
+diagnostic_hours: [12, 16]
+conditional_directions: {E05: lower, E10: higher}
+extreme_high_eur_mwh: 200
+primary_comparisons:
+  - [compact, S0]
+  - [factual, compact]
+  - [detailed, factual]
+  - [revision, factual]
+  - [uncertainty, factual]
+  - [economic, factual]
+  - [direction, economic]
+  - [paraphrase, factual]
+  - [analogue_text, analogue_numeric]
+  - [weather_news, weather]
+  - [numeric_plus_news, numeric_anchor]

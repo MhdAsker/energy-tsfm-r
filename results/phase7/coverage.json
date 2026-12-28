@@ -1,0 +1,31 @@
+{
+  "retrospective_year": 2026,
+  "event_days": 10,
+  "products": 960,
+  "requests": 1920,
+  "independently_verified_versions": 0,
+  "source_records": 23,
+  "clock_eligible_sources": 22,
+  "stronger_reconstructed_sources": 10,
+  "same_hour_prior_weather_products": {
+    "D1_1800": 312,
+    "H60": 528
+  },
+  "auction_eligible": {
+    "D1_1800": 0,
+    "H60": 920
+  },
+  "recorded_auction_products": 920,
+  "archive_zip_sha256": "c130e35c463808175f89526c90631af25fd385c3da827c1acc5666ea1ecf5339",
+  "prospective_rows_scored": 0,
+  "source_selection_blinded_to_target": false,
+  "d1_adapter": {
+    "training_products": 34848,
+    "validation_products": 34656,
+    "validation_mae": 39.5756579472158,
+    "training_cutoff": "2026-01-01T00:00:00+00:00",
+    "latent_components": 16,
+    "ridge_alpha": 256,
+    "validation_weather_complete": 34656
+  }
+}
