@@ -1,0 +1,79 @@
+{
+  "sealed_at": "2026-12-29T00:53:53.557002+00:00",
+  "implementation_identity": "1dcdc3d94a1644e3f99dba533c8d86da96532e505655aa33db891bdca77158f7",
+  "manifest": {
+    "parent_commit": "db008c685cbe3922ef40d1a8c7d4b39218a72f7c",
+    "issue_start": "2027-01-01T00:00:00Z",
+    "issue_end": "2028-01-01T00:00:00Z",
+    "primary": [
+      "T1",
+      "S0"
+    ],
+    "challenger_name": "phase8-compact-facts-v1",
+    "configuration_sha256": "f9bf8a024b4698ce31a39d35a50788952a235606e30debe332aa818b5a4a8c3e",
+    "frozen_parent_protocols": {
+      "results/phase6/prospective-lock.json": "f38db810c6fa82e2643da6c1d2ff077cc457168ca1756ef741678691dd13064c",
+      "docs/PROSPECTIVE_EVALUATION_PROTOCOL.md": "f3911e9848a68b84f065c75234bdfd64c584cd8ebe885679dc3942a459ce901a",
+      "configs/experiments/phase_6/steering.yaml": "bafb351158c22902e76c2100090fa1210df66afa0904873bd9e9d9b77ecbf868"
+    },
+    "frozen_models": {
+      "chronos": {
+        "repo": "amazon/chronos-3-mini",
+        "revision": "beab35ff4ac40b6a0c1c814cc2911c87af64cc2f",
+        "max_context": 32768,
+        "license": "Apache-2.0",
+        "cutoff": "2025-01-15"
+      },
+      "encoder": {
+        "repo": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+      }
+    },
+    "checkpoint_files": {
+      "chronos": {
+        "model.safetensors": "dc42c2b3f18cfac3838af76fc325a54a88ddf44b170268a80f719b133504ca4c"
+      },
+      "encoder": {
+        "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+      }
+    },
+    "local_files": {
+      "data/processed/market_panel.parquet": "1aff13ce8a3b5cc4ebfab94ec8b4302d5c7a892e1a84818701dfefeebdda5343",
+      "artifacts/phase3/models/A06/head.pt": "20d042acc25ef75837229c9a23b78daef71838ed968e06ebe5d510c65318bce2",
+      "artifacts/phase4/historical-models/20230701/head.pt": "51acb3f435286b9504269feea356fa73848aa1555b42e60dc20e43326b5356b0",
+      "artifacts/phase4/episodes.parquet": "3eec90c1f75848f03cf2d5eb98c00df00ced6190718412abc414cf32321018c6",
+      "artifacts/phase4/features.npz": "a161d5f51e8c998bb921bcbb1c29b4ecb005e5fafa10737a40bed246711684b5",
+      "artifacts/phase5/branches/xgb-20260101.ubj": "fb2c1aa1ea9dbd3b97d45fed6c96d724af67f8b699118c2e6b0dbe424b33bb5b",
+      "artifacts/phase5/regime-model.joblib": "669387da4dcb8d0ff3acbd4cd88599525467a72e418d674a4ec955f97fb3364b",
+      "artifacts/phase5/signals.npz": "7de606a4a3fcac865776721ed9cb5b3ff17cbc7fe755e65353bc640f951f9437",
+      "artifacts/phase5/origins.parquet": "e76980ba1071a1d115a08f353e1e7955ec8f0d14a5f9f9e25e5566eea140dc57",
+      "artifacts/phase5/signal-lineage.json": "d5f008ef5533ef551ecc4a8b66b638202f6eaf9a82d0a54d375590682eef4283",
+      "artifacts/phase5b/native-interface.json": "9895386077bf18a523df3e6ec3815f93d2104495d0a26498cfc4bb3bf5d2093f",
+      "artifacts/phase5b/preparation.json": "b6c23f15a32c3bc7ebbda7076b18dd402b1ab5572c476b3c396781175b00fda8",
+      "artifacts/phase5a/phase5b-baseline.json": "f8f80dd78ad2937b1685a4579490d41146dce4d3575e03522fc501b371bad889"
+    },
+    "implementation": {
+      "scripts/phase8_models.py": "f2eef0419852d2555465bbdbd955f02f8be65f6d20bd3a6ac5f53fc56d3689fc",
+      "scripts/phase8_identity.py": "c11bf02801af29746c12b52abfc9ec3443cdc542dadd2b9260665c7a97f86536",
+      "scripts/run_phase8.py": "1c6826dbb728a84e2296292bcd061d7c9079aa4e6c029bdccdcd2b632cfccb5e",
+      "scripts/phase8_score.py": "6387735b39f9323e5b75ce80a600f29272aa30ccf64188395488c647fb19feff",
+      "scripts/phase6_native.py": "c16ce362cf5e96334e338b24ae4a14c88ed3483e79057beb5e93fbbddf355691",
+      "scripts/phase3_data.py": "d88b75384def4e64bd4ad3171cb114b9d91f0f984f8698748412fa48ca2ccb22",
+      "src/energy_tsfm_r/prospective/ledger.py": "bf4ec78c96f89356be519bca168c8385a03c51b23aeb574e7677450046c5b430",
+      "src/energy_tsfm_r/prospective/evidence.py": "73be1c62d4afdd3079f43be4ec5f9ee68fa1d81cf46646238d2d70a7584cff90",
+      "src/energy_tsfm_r/prospective/sources.py": "16b16c12d9834bb951d618282b6fac7fc1849b2409db1a8fc0648e479eb6f9ca",
+      "src/energy_tsfm_r/data/features/adaptation.py": "3248d190c9b2a04ed1935ed3d4916edefdd31d6de0ab518f022c8ecf134d9e8b",
+      "src/energy_tsfm_r/data/features/forecasting.py": "5e5fce4fdb23f4eefa45c5e0af93c7adeb1634dc57569e9a22910e69688b9207",
+      "src/intelligence/contextual_steering.py": "4af57f3573a860fb7a449c42ae3f9c4b07264a6f6d73d0400f907648466766fa",
+      "src/energy_tsfm_r/retrieval/numerical.py": "f9598dddbbb3217c4371097518a576848c68678f4dd288d852cf3dbceb9354ee"
+    },
+    "versions": {
+      "chronos-forecasting": "3.0.0",
+      "numpy": "2.0.2",
+      "pandas": "2.2.3",
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "xgboost": "2.1.3"
+    }
+  }
+}

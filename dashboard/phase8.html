@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospective Forecast Observatory | Energy-TSFM-R</title>
+<style>
+:root { --ink:#192b29; --sub:#50645f; --line:#d6e2db; --bg:#edf3ee; --green:#075c4b;
+  --blue:#315d9f; --amber:#8a4c1b; --paper:white; }
+* { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.5 "Segoe UI",system-ui,sans-serif; }
+header { background:#173930; color:#f1f8f2; padding:2rem max(1.1rem,calc((100vw - 1200px)/2)); }
+header a { color:#def1e4; } header p { margin:0; } h1 { font-size:clamp(1.8rem,5vw,3rem);
+  font-weight:650; letter-spacing:-.04em; margin:0 0 .4rem; line-height:1.13; }
+main { max-width:1240px; margin:auto; padding:1.1rem 1.1rem 3rem; }
+.card { background:var(--paper); border:1px solid var(--line); border-radius:14px;
+  padding:1rem 1.15rem; margin-bottom:1rem; box-shadow:0 8px 26px #0e392a0b; min-width:0; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.bar { display:flex; flex-wrap:wrap; gap:.7rem; align-items:flex-end; }
+label { display:grid; font-weight:650; font-size:.84rem; color:var(--sub); gap:.2rem; }
+button,select,input { font:inherit; border:1px solid #aebfb5; border-radius:6px; padding:.45rem .6rem;
+  color:var(--ink); background:white; max-width:100%; min-width:0; }
+button { cursor:pointer; } button.primary { color:white; background:var(--green); border-color:var(--green); }
+:focus-visible { outline:3px solid #719dc7; outline-offset:2px; }
+h2 { font-size:1.17rem; margin:.1rem 0 .55rem; } h3 { font-size:1rem; margin:.75rem 0 .3rem; }
+.mute,small { color:var(--sub); } p { margin:.4rem 0 .7rem; } .warn { color:var(--amber); }
+.scroll { overflow:auto; max-height:350px; } table { width:100%; border-collapse:collapse; font-size:.82rem; }
+th,td { border-bottom:1px solid var(--line); text-align:left; vertical-align:top; padding:.45rem;
+  font-variant-numeric:tabular-nums; } th { background:#f7faf6; position:sticky; top:0; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#f1f6f2; border-radius:6px; padding:.65rem; }
+canvas { width:100%; height:230px; display:block; } a { color:var(--green); }
+.tags { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.75rem; }
+.tags span { background:#edf5ee; border-radius:6px; padding:.26rem .55rem; }
+@media (max-width:780px) { .grid {grid-template-columns:1fr;gap:0;} main {padding:.72rem;}
+  .card {padding:.8rem;} label {max-width:100%;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prospective Forecast Observatory</h1>
+  <p>Energy-TSFM-R · DE-LU quarter-hour ID-AEP · <a href="http://127.0.0.1:8767/">ECS-10 historical replay</a></p>
+</header>
+<main>
+  <section class="card">
+    <div class="bar">
+      <label>Research view<select id="mode">
+        <option value="live">Prospective operations</option><option value="dry">Pre-2027 engineering</option>
+      </select></label>
+      <label>Ledger cutoff (UTC)<input id="clock" type="datetime-local"></label>
+      <button id="refresh" class="primary">Refresh</button>
+      <button id="realtime">Latest available</button>
+    </div>
+    <p id="status" role="status" class="mute"></p>
+    <div id="counts" class="tags"></div>
+  </section>
+  <section class="card">
+    <h2>Issuance timeline</h2>
+    <p class="mute">Select an issue to inspect the exact inputs and forecasts. Realized prices appear once released and received.</p>
+    <div id="timeline" class="scroll"></div>
+    <canvas id="chart" role="img" aria-label="Recent day-ahead, native, compact and released outcome points"></canvas>
+    <p class="mute">Blue · day-ahead. Green · native without text. Purple · compact facts. Black · released ID-AEP.</p>
+  </section>
+  <div class="grid">
+    <section class="card">
+      <h2>Forecasts and intervals</h2><div id="branches" class="scroll"></div>
+      <h3>Native text submitted at issue</h3>
+      <label>Text strategy<select id="arm"></select></label><pre id="text"></pre>
+    </section>
+    <section class="card">
+      <h2>Weather vintages at issue</h2><div id="weather" class="scroll"></div>
+      <h3>Structured briefing evidence</h3><div id="facts" class="scroll"></div>
+      <h3>Timestamped input references</h3><div id="refs" class="scroll"></div>
+    </section>
+  </div>
+  <div class="grid">
+    <section class="card">
+      <h2>Source health and notices</h2><div id="health" class="scroll"></div>
+      <p class="mute" id="qualification"></p><div id="alerts" class="scroll"></div>
+      <h3>Incoming source notices</h3><div id="notices" class="scroll"></div>
+    </section>
+    <section class="card">
+      <h2>Released historical analogues</h2><div id="neighbors" class="scroll"></div>
+    </section>
+  </div>
+  <section class="card">
+    <h2>Cumulative monitoring</h2>
+    <p class="mute" id="assessment"></p>
+    <div id="metrics" class="scroll"></div>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let state, chosen, serial=0;
+const e=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+const n=x=>x==null?"—":Number(x).toFixed(2);
+const clock=x=>x?x.replace("T"," ").slice(0,19):"—";
+const title=x=>String(x || "").replaceAll("_"," ");
+function table(id, names, data) {
+  const t=document.createElement("table"), h=t.createTHead().insertRow(), body=t.createTBody();
+  names.forEach(v=>h.append(e("th",v)));
+  data.forEach(values=>{
+    const r=body.insertRow();
+    values.forEach(item=>{
+      const td=r.insertCell();
+      if(item instanceof Node) td.append(item); else td.textContent=item??"—";
+    });
+  });
+  $(id).replaceChildren(data.length?t:e("p","No records available at this cutoff."));
+}
+async function get(path,q) {
+  const r=await fetch(path+"?"+q), data=await r.json();
+  if(!r.ok) throw Error(data.error);
+  return data;
+}
+function link(text, url) {
+  const a=e("a",text);
+  if(url && /^https:\/\//.test(url)) {a.href=url;a.target="_blank";a.rel="noopener noreferrer";}
+  return a;
+}
+function series() {
+  if(!state) return;
+  const canvas=$("chart"), w=canvas.clientWidth,h=canvas.clientHeight, d=window.devicePixelRatio || 1;
+  canvas.width=w*d;canvas.height=h*d;
+  const ctx=canvas.getContext("2d");ctx.scale(d,d);ctx.font="12px system-ui";ctx.fillStyle="#50645f";
+  const rows=state.timeline.slice().reverse(), values=rows.flatMap(r=>[r.auction,r.native,r.compact,r.outcome?.value])
+    .filter(Number.isFinite);
+  if(!values.length) {ctx.fillText("Forecast points will appear after issuance",20,42);return;}
+  const lo=Math.min(...values,0), hi=Math.max(...values,1);
+  const y=v=>h-18-(v-lo)/(hi-lo)*(h-35), x=i=>43+i/Math.max(1,rows.length-1)*(w-64);
+  for(let j=0;j<5;j++){
+    const value=lo+(hi-lo)*j/4;ctx.strokeStyle="#d6e2db";ctx.beginPath();
+    ctx.moveTo(42,y(value));ctx.lineTo(w-15,y(value));ctx.stroke();
+    ctx.fillText(Math.round(value),4,y(value)+4);
+  }
+  [["auction","#315d9f"],["native","#075c4b"],["compact","#753c88"],["outcome","#192b29"]].forEach(([key,color])=>{
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;ctx.beginPath();
+    let active=false;
+    rows.forEach((row,i)=>{
+      const v=key==="outcome"?row.outcome?.value:row[key];
+      if(v==null){active=false;return;}
+      if(active) ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));
+      active=true;
+    });
+    ctx.stroke();
+  });
+}
+function render() {
+  const selected=state.selected?.payload || {}, branches=selected.forecasts || {}, obs=selected.observatory || {};
+  const mode=state.mode==="dry"?"Engineering reconstruction":"Prospective operations";
+  $("status").textContent=mode+" · cutoff "+clock(state.at)+" UTC";
+  $("counts").replaceChildren(...state.summary.map(r=>e("span",title(r.status)+" "+r.count)));
+  table("timeline",["Issue UTC","Recorded UTC","Delivery UTC","State","Realized ID-AEP"],state.timeline.map(r=>{
+    const b=e("button",clock(r.issue));b.onclick=()=>{chosen=r.issue;refresh(false);};
+    return [b,clock(r.recorded),clock(r.delivery),title(r.status),r.outcome?n(r.outcome.value):
+      (r.target_release>state.at?"Unreleased":"Awaiting receipt")];
+  }));
+  table("branches",["Arm","Point","90% interval","Status","Reason"],Object.entries(branches).map(([k,v])=>[
+    k,n(v.point),v.quantiles?n(v.quantiles[0])+" to "+n(v.quantiles[6]):"—",title(v.status),title(v.reason)
+  ]));
+  const current=$("arm").value || "T1";
+  $("arm").replaceChildren(...Object.keys(branches).map(k=>Object.assign(e("option",k),{value:k})));
+  if(branches[current]) $("arm").value=current;
+  const text=()=>{
+    const b=branches[$("arm").value];$("text").textContent=b?.statements?.length?
+      b.statements.map(s=>s.sentence+"\n"+s.type+" · "+JSON.stringify(s.episodes)).join("\n\n"):
+      "No statement submitted.";
+  };
+  $("arm").onchange=text;text();
+  table("weather",["Site","Variable","Latest","Previous","Initialized UTC","Available UTC"],
+    (obs.latest_weather||[]).map(r=>[r.site,title(r.variable),n(r.value),n(r.previous),clock(r.initialized),clock(r.available)]));
+  table("facts",["Variable","Role","Value / unit","Change","Effective UTC","Availability UTC"],
+    (obs.structured_evidence||[]).map(r=>[title(r.variable),title(r.role),n(r.value)+" "+r.unit,n(r.change),
+      clock(r.effective_start)+" to "+clock(r.effective_end),clock(r.available)]));
+  table("refs",["Input","Available UTC","Receipt","Facts"],(selected.inputs||[]).map(r=>[
+    r.source,clock(r.available),r.receipt?.slice(0,12),r.facts||r.quarters
+  ]));
+  table("neighbors",["Episode","Continuation ends UTC","Released UTC","Weight"],
+    (selected.neighbors||[]).map(r=>[r.id,clock(r.end),clock(r.released),n(r.weight)]));
+  table("health",["Source","Last attempt UTC","Status","Records"],state.health.map(r=>[
+    title(r.source),clock(r.at),title(r.status),r.records
+  ]));
+  table("alerts",["At UTC","Event","Detail"],state.alerts.map(r=>[clock(r.at),title(r.kind),r.details]));
+  table("notices",["Source / notice","Published UTC","Captured UTC","Availability"],state.source_notices.map(r=>[
+    link(r.detail || r.source,r.url),clock(r.published),clock(r.acquired),title(r.status)
+  ]));
+  $("qualification").textContent=state.news.matched_issues+" news-covered issues · "+state.news.distinct_events
+    +" distinct events · "+(state.news.qualified?"qualification counts met":"qualification pending");
+  series();
+}
+async function refresh(performance=true) {
+  const id=++serial, q=new URLSearchParams({mode:$("mode").value});
+  if($("clock").value) q.set("at",$("clock").value+"Z");
+  if(chosen) q.set("issue",chosen);
+  try {
+    const response=await get("/api/status",q);
+    if(id!==serial)return;
+    state=response;render();
+    if(!performance)return;
+    const metrics=await get("/api/performance",q);
+    if(id!==serial)return;
+    $("assessment").textContent=title(metrics.status)+" · "+metrics.matured_products+" matured products";
+    table("metrics",["Arm","Eligible","Scored","MAE","RMSE","90% coverage","Active","Abstained"],
+      metrics.metrics.filter(r=>r.regime==="all").map(r=>[
+        r.arm,r.eligible_issues,r.matured_scored,n(r.mae),n(r.rmse),n(r["coverage_0.90"]),r.active,r.abstained
+      ]));
+  } catch(error) {if(id===serial)$("status").textContent=error.message;}
+}
+$("refresh").onclick=()=>refresh();$("realtime").onclick=()=>{$("clock").value="";chosen=null;refresh();};
+$("mode").onchange=()=>{$("clock").value="";chosen=null;refresh();};
+window.addEventListener("resize",series);setInterval(()=>{if($("mode").value==="live"&&!$("clock").value)refresh();},30000);
+refresh();
+</script>
+</body>
+</html>

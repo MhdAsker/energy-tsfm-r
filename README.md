@@ -17,6 +17,7 @@ Research code and results for **German quarter-hour electricity-price forecastin
 | 5B · Weather and native text | 120 representative and 32 event-enriched 2026 products, plus a numerical weather census | Analogue text scored **39.97** versus **34.16** for fixed numerical retrieval and **32.98** for day-ahead on the 120 representative products. The validation-selected text correction raised MAE by **0.90**. | [Report](reports/PHASE_5B_RESULTS.md) · [Tables](results/phase5b/) |
 | 6 · Contextual steering and robustness | 14 synthetic cases, 32 core validation issues, and up to 224 retrospective products | Supported weather text scored **43.07**, the original weather-text adapter **53.66**, and native no text **36.07** on the 120 representative products. A same-neighbor numerical retrieval comparison scored **32.45** versus **36.01** for the selected analogue waypoint. | [Report](reports/PHASE_6_RESULTS.md) · [Tables](results/phase6/) · [Protocol](docs/TEXT_STEERING_RESEARCH_PROTOCOL.md) |
 | 7 · ECS-10 event replay | 960 products across ten event days and two issue clocks | D1 adapted MAE **57.36** versus **72.41** for native without text and **73.43** with compact facts. H60 identical-neighbor numerical retrieval scored **36.79** versus **39.65** for text on 920 auction-eligible products. The operational news increment was inconclusive on five covered days. | [Report](reports/PHASE_7_RESULTS.md) · [Tables](results/phase7/) · [Local replay and reproduction](docs/PHASE_7_ECS10_REPRODUCTION.md) |
+| 8 · Prospective readiness | Pre-2027 engineering and source verification | A separate compact-text challenger, scheduled source collection, a timestamped shadow ledger, and a local research observatory are prepared for 2027. **No prospective outcomes scored.** | [Readiness](reports/PHASE_8_READINESS_REPORT.md) · [Start and monitor](docs/PHASE_8_OPERATIONS.md) · [Registration](results/phase8/registration.json) |
 
 Error metrics are in €/MWh. Each comparison uses matched observations within the stated evaluation set. Sampled and census scores have different denominators.
 
@@ -69,6 +70,10 @@ On the 120 representative 2026 products, the duration-aware weather translation 
 ## Phase 7 · ECS-10 controlled event study
 
 The study issued **1,920 forecasts per full-coverage strategy** across two clocks. D1 forecast all 960 products directly because the local day-ahead clock made no anchors eligible at 18:00. H60 had **920** eligible auction anchors and **40** direct-price forecasts. On the common 920 products the frozen numerical B5 blend reduced A06 MAE by **1.73 €/MWh** (95% event-day interval **−3.01 to −0.60**). On the five event days with news, adding a fixed news increment changed the numerical control's MAE by **+0.64** at D1 and **+0.21** on auction-eligible H60 products. Both intervals crossed zero. [Phase 7 results](reports/PHASE_7_RESULTS.md) · [Figures](results/phase7/figures/) · [News](reports/NEWS_INCREMENTAL_VALUE.md) · [Replay](docs/PHASE_7_ECS10_REPRODUCTION.md)
+
+## Phase 8 · Prospective operations
+
+The separate T1 challenger tests a frozen previous-day compact factual briefing against identical native S0 forecasts during the original 2027 issue window. Every issue records the eligible inputs, exact statements, branch outputs and actual receipt time. The public readiness results cover engineering fixtures and source checks. The real operational ledger and its raw inputs stay local. [Readiness report](reports/PHASE_8_READINESS_REPORT.md) · [Registered text comparison](docs/PROSPECTIVE_TEXT_STEERING_PROTOCOL.md) · [Operations](docs/PHASE_8_OPERATIONS.md)
 
 ## Data and information boundary
 

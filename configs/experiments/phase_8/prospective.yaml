@@ -1,0 +1,62 @@
+parent_commit: db008c685cbe3922ef40d1a8c7d4b39218a72f7c
+issue_start: '2027-01-01T00:00:00Z'
+issue_end: '2028-01-01T00:00:00Z'
+zone: DE-LU
+lead_minutes: 60
+context_quarters: 288
+path_quarters: 208
+start_grace_seconds: 20
+commit_grace_seconds: 75
+text:
+  name: phase8-compact-facts-v1
+  primary: [T1, S0]
+  endpoint: MAE of paired median point forecasts
+  direction: two-sided
+  briefing: previous Berlin day 18:00
+  carrier: unlocated waypoint without hints
+  maximum_base_facts: 8
+  maximum_revision_facts: 6
+  prewarm_from_seconds: 105
+  prewarm_until_seconds: 180
+  maximum_news_facts: 6
+  news_qualification: {matched_issues: 25, distinct_events: 5}
+  news_requires_separate_registration: true
+inference:
+  bootstrap_blocks_days: [3, 7, 14, 28]
+  primary_block_days: 7
+  bootstrap_draws: 2000
+  seed: 820261229
+  high_price_eur_mwh: 200
+  wind_revision_threshold_ms: 1.5
+  solar_revision_threshold_wm2: 75
+collection:
+  auction_seconds: 900
+  forecasts_seconds: 1800
+  weather_seconds: 1800
+  news_seconds: 900
+  outcome_seconds: 3600
+  weather_initialization_hours: [0]
+  weather_dissemination_hours: 8
+  attempts: 3
+  backoff_seconds: [3, 12]
+  source_outage_multiplier: 3
+arms:
+  - DA
+  - S0
+  - T0
+  - A06
+  - B5
+  - B8
+  - vocab_duration
+  - constrained
+  - analogue_waypoint
+  - T1
+  - T2
+  - T3
+  - T4
+  - T5
+  - T6
+  - T7
+  - T8
+  - B5_plus_news
+  - T1_paraphrase

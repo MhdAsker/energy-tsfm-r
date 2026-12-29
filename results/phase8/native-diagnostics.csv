@@ -1,0 +1,12 @@
+strategy,fixtures,mean_shift,mean_abs_shift,mean_off_target_abs_shift
+earlier,3,5.9627247,5.9627247,5.3233105
+hypothetical_down,3,-9.0324214,9.0324214,7.6413822
+hypothetical_up,3,-1.8163465,4.554732,9.4161104
+located_mean_trend,3,-3.7131071,3.7131071,6.9793208
+located_waypoint,3,1.7725711,1.9525561,2.1432638
+neutral,3,0,0,0
+no_text,3,-15.736212,18.1165,16.97428
+numeric_change,3,0.73482911,0.73482911,0.89334583
+repeat,3,4.408205,4.408205,5.4909884
+semantic_placebo,3,-5.7291354,5.7291354,6.8283259
+wording,3,14.88363,14.88363,16.440546
