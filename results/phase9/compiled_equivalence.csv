@@ -1,0 +1,15 @@
+mode,strategy,reference,contexts,identical_compiled,distinct_text_collapsed,identical_facts
+D1_1800,T01_both,T02_both,12,0,0,12
+D1_1800,T08_both,T02_both,12,0,0,12
+D1_1800,T04_both,T02_both,12,11,0,12
+D1_1800,P_order,T02_both,12,0,0,12
+D1_1800,P_number,T02_both,12,10,0,12
+D1_1800,P_technical,T02_both,12,10,0,12
+D1_1800,D_located,D_unlocated,1,0,0,1
+H60,T01_both,T02_both,24,0,0,24
+H60,T08_both,T02_both,24,0,0,24
+H60,T04_both,T02_both,24,22,0,24
+H60,P_order,T02_both,24,0,0,24
+H60,P_number,T02_both,24,20,0,24
+H60,P_technical,T02_both,24,20,0,24
+H60,D_located,D_unlocated,1,0,0,1

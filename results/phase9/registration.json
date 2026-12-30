@@ -1,0 +1,45 @@
+{
+  "parent_commit": "9b6cc3df659d22f972108a2f0a5f591416c9f35e",
+  "bundle_sha256": "3df52717b6e9ee82e67e0349b6b13052517be46dfa7333fccbd459c6fae15d01",
+  "primary_contrasts": [
+    [
+      "T01_both",
+      "B02"
+    ],
+    [
+      "T02_both",
+      "T01_both"
+    ],
+    [
+      "T12_both",
+      "T01_both"
+    ],
+    [
+      "T01_both",
+      "T01_weather"
+    ],
+    [
+      "R_text",
+      "R_same"
+    ],
+    [
+      "C_news",
+      "C_control"
+    ]
+  ],
+  "baseline_sha256": "b9ba191552dfafd9f28c4035b3aabf70fbc1ab61a1a5659b990e3855a90e55cd",
+  "design_sha256": "38dcdaad4afde98ecfb21278188739dfb550f8814812be70a382a354bbb6957f",
+  "forecast_lock_sha256": "4afe404b0ee7c10537c8a44990ac6a04acdafbd03e56cddbca3a95ec7681a80f",
+  "forecast_arms": 66,
+  "text_taxonomy_arms": 12,
+  "new_native_text_paths": 1693,
+  "forecast_rows_scored": 171312,
+  "products": 1152,
+  "event_days": 12,
+  "weather_reference_pre2026_products": 4691,
+  "strict_source_records": 25,
+  "stronger_reconstructed_source_records": 14,
+  "verified_original_versions": 0,
+  "point_in_time_optional_fundamentals": 0,
+  "prospective_2027_rows_scored": 0
+}

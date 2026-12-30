@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECS-12 Narrative Replay</title>
+<style>
+:root { --ink:#192b29; --sub:#50645f; --line:#d6e2db; --bg:#edf3ee; --green:#075c4b;
+  --blue:#315d9f; --rust:#a3472d; --paper:white; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.48 "Segoe UI",system-ui,sans-serif; }
+header { background:#173930; color:#f1f8f2; padding:2rem max(1.1rem,calc((100vw - 1200px)/2)); }
+header p { margin:0; color:#d5e6db; }
+h1 { font-size:clamp(1.9rem,5vw,3rem); font-weight:650; letter-spacing:-.04em; margin:0 0 .4rem; line-height:1.13; }
+main { max-width:1240px; margin:auto; padding:1.1rem 1.1rem 3rem; }
+.card { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:1rem 1.15rem;
+  margin-bottom:1rem; box-shadow:0 8px 26px #0e392a0b; min-width:0; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.bar { display:flex; flex-wrap:wrap; gap:.68rem; align-items:flex-end; }
+label { display:grid; font-weight:650; font-size:.84rem; color:var(--sub); gap:.2rem; min-width:0; max-width:100%; }
+button,select,input { font:inherit; border:1px solid #aebfb5; border-radius:6px; padding:.45rem .6rem;
+  color:var(--ink); background:white; max-width:100%; min-width:0; }
+button { cursor:pointer; }
+button.primary { color:white; background:var(--green); border-color:var(--green); }
+:focus-visible { outline:3px solid #719dc7; outline-offset:2px; }
+h2 { font-size:1.17rem; margin:.1rem 0 .55rem; }
+h3 { font-size:.98rem; margin:.75rem 0 .35rem; }
+.mute,small { color:var(--sub); } p { margin:.4rem 0 .7rem; }
+.scroll { overflow:auto; max-height:350px; }
+table { width:100%; border-collapse:collapse; font-size:.82rem; }
+th,td { border-bottom:1px solid var(--line); text-align:left; vertical-align:top; padding:.43rem;
+  font-variant-numeric:tabular-nums; } th { background:#f7faf6; position:sticky; top:0; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#f1f6f2; border-radius:6px; padding:.65rem; }
+canvas { width:100%; height:285px; display:block; } .mini canvas { height:210px; }
+a { color:var(--green); } input[type=range] { width:100%; accent-color:var(--green); }
+.slider { margin-top:.8rem; }
+.legend { display:flex; flex-wrap:wrap; gap:.25rem .9rem; }
+.legend span::before { content:""; display:inline-block; width:.9rem; height:.18rem;
+  margin-right:.35rem; vertical-align:middle; background:var(--series); }
+.heat td { text-align:right; }
+@media (max-width:780px) {
+  .grid {grid-template-columns:1fr;gap:0;} main {padding:.72rem;}
+  .card {padding:.8rem;} header {padding:1.1rem;}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>ECS-12 Narrative Replay</h1>
+  <p>Energy-TSFM-R · Twelve retrospective 2026 events · DE-LU quarter-hour ID-AEP</p>
+</header>
+<main>
+  <section class="card">
+    <div class="bar">
+      <label>Event<select id="case"></select></label>
+      <label>Forecast clock<select id="mode">
+        <option value="D1_1800">Previous day at 18:00 Berlin</option>
+        <option value="H60">Rolling 60 minutes ahead</option></select></label>
+      <label>Text strategy<select id="strategy"></select></label>
+    </div>
+    <label class="slider">Replay time <output id="clock"></output>
+      <input id="time" type="range" min="0" step="1" value="0" aria-label="Replay time">
+    </label>
+    <div class="bar"><button id="issued" class="primary">First issuance</button>
+      <button id="mature">After outcome release</button></div>
+    <p id="status" role="status" class="mute"></p>
+  </section>
+  <section class="card">
+    <h2>Forecast and realized prices · €/MWh</h2>
+    <div id="legend" class="legend"></div>
+    <canvas id="prices" role="img" aria-label="Delivery price curves and declared event window"></canvas>
+    <p id="window" class="mute"></p>
+  </section>
+  <div class="grid">
+    <section class="card mini"><h2>Text-induced change</h2>
+      <canvas id="shift" role="img" aria-label="Text forecast minus native no-text"></canvas></section>
+    <section class="card mini"><h2>Absolute forecast error</h2>
+      <canvas id="errors" role="img" aria-label="Absolute error after outcome release"></canvas></section>
+  </div>
+  <div class="grid">
+    <section class="card"><h2>Briefing and native interface</h2>
+      <label>Released history context<select id="context"></select></label>
+      <p class="mute" id="promptMeta"></p><pre id="briefing"></pre>
+      <details><summary>Exact Chronos statements</summary><pre id="statement"></pre></details>
+      <h3>Weather levels and same-hour revisions</h3><div id="weather" class="scroll"></div>
+    </section>
+    <section class="card"><h2>Eligible source evidence</h2>
+      <p class="mute">Source URLs point to publishers. The original historical versions are unverified.</p>
+      <div id="sources" class="scroll"></div>
+      <h3>Structured facts</h3><div id="facts" class="scroll"></div>
+    </section>
+  </div>
+  <section class="card"><h2>Historical neighbours</h2>
+    <p class="mute">Identical weighted neighbours for the retrieval text and numerical information comparison.</p>
+    <div id="neighbors" class="scroll"></div>
+  </section>
+  <section class="card"><h2>Event × strategy improvement · €/MWh</h2>
+    <p class="mute">Positive values favour text. Only outcomes released at the replay clock are included.</p>
+    <div id="heat" class="scroll heat"></div>
+  </section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+const n=(x,d=2)=>x==null?"—":Number(x).toFixed(d);
+const date=x=>x?x.replace("T"," ").slice(0,16)+" UTC":"—";
+const berlin=x=>new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",
+  day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}).format(new Date(x));
+const names=["Compact facts","Analyst prose","Comparative trends","Temporal conditioning","Economic mechanism",
+  "Regime context","Uncertainty","Structured quantities","Restrained guidance","Counterarguments",
+  "Retrieval-enhanced","Minimal facts"];
+const colors={B02:"#315d9f",B03:"#08735f",B05:"#744695",B06:"#6d8068",R_same:"#84609c",
+  text:"#a3472d",actual:"#1a211e",da:"#8c806c"};
+const q=900000;
+let cat, view, serial=0, start=0, timer;
+function name(s){
+  if(s.startsWith("T") && /^\d\d/.test(s.slice(1))) {
+    const [arm,scope,tier]=s.split("_");
+    const groups={both:"weather + news",weather:"weather",news:"news",context:"weather + news + retrieval"};
+    return names[Number(arm.slice(1))-1]+" · "+groups[scope]+(tier?" · stronger archive":"");
+  }
+  if(s==="R_text") return "Matched retrieval as text";
+  return s.replaceAll("_"," ");
+}
+async function get(path){
+  const res=await fetch(path), body=await res.json();
+  if(!res.ok) throw Error(body.error);
+  return body;
+}
+function rows(id,heads,data){
+  const table=document.createElement("table"), h=table.createTHead().insertRow(), body=table.createTBody();
+  heads.forEach(t=>h.append(el("th",t)));
+  data.forEach(values=>{
+    const r=body.insertRow();
+    values.forEach(item=>{
+      const td=r.insertCell();
+      if(item instanceof Node) td.append(item);
+      else if(item && typeof item==="object"){td.textContent=item.text;td.style.background=item.color;td.title=item.title;}
+      else td.textContent=item??"—";
+    });
+  });
+  $(id).replaceChildren(data.length?table:el("p","No records available at this replay time."));
+}
+function options(id,values,selected){
+  $(id).replaceChildren(...values.map(([k,t])=>Object.assign(el("option",t),{value:k})));
+  if(values.some(([k])=>k===selected)) $(id).value=selected;
+}
+const active=()=>cat.cases.find(c=>c.case_id===$("case").value);
+const at=()=>new Date(start+Number($("time").value)*q).toISOString();
+function graph(id,tracks){
+  const c=$(id), w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;
+  c.width=w*r;c.height=h*r;
+  const ctx=c.getContext("2d");ctx.scale(r,r);ctx.font="11px system-ui";ctx.fillStyle="#50645f";
+  const nums=tracks.flatMap(s=>s.values.flatMap(p=>[p.y,p.low,p.high]).filter(Number.isFinite));
+  if(!nums.length){ctx.fillText("No values visible at this replay time",16,33);return;}
+  const low=Math.min(...nums,0),high=Math.max(...nums,1);
+  const x=v=>43+v/24*(w-59),y=v=>h-25-(v-low)/(high-low)*(h-43);
+  for(let i=0;i<5;i++){
+    const z=low+(high-low)*i/4;ctx.strokeStyle="#dae7df";ctx.beginPath();
+    ctx.moveTo(x(0),y(z));ctx.lineTo(x(24),y(z));ctx.stroke();ctx.fillText(Math.round(z),5,y(z)+3);
+  }
+  const zero=new Date(active().delivery_start_utc).getTime();
+  (view.windows||[]).forEach(v=>{
+    const a=(new Date(v.exact_effective_start_utc).getTime()-zero)/3600000;
+    const b=(new Date(v.exact_effective_end_utc).getTime()-zero)/3600000;
+    ctx.fillStyle="#edd58d55";ctx.fillRect(x(a),14,x(b)-x(a),h-39);
+  });
+  ctx.fillStyle="#50645f";ctx.textAlign="center";
+  [0,4,8,12,16,20,24].forEach(t=>ctx.fillText(String(t).padStart(2,"0")+":00",x(t),h-7));
+  tracks.forEach(s=>{
+    const p=s.values.filter(v=>Number.isFinite(v.y)).sort((a,b)=>a.x-b.x);
+    if(!p.length)return;
+    if(p.every(v=>Number.isFinite(v.low)&&Number.isFinite(v.high))){
+      ctx.fillStyle=s.color+"25";ctx.beginPath();
+      p.forEach((v,i)=>i?ctx.lineTo(x(v.x),y(v.high)):ctx.moveTo(x(v.x),y(v.high)));
+      p.slice().reverse().forEach(v=>ctx.lineTo(x(v.x),y(v.low)));ctx.closePath();ctx.fill();
+    }
+    ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.setLineDash(s.dash||[]);ctx.lineWidth=1.8;
+    ctx.beginPath();
+    p.forEach((v,i)=>i&&v.x-p[i-1].x<.4?ctx.lineTo(x(v.x),y(v.y)):ctx.moveTo(x(v.x),y(v.y)));
+    ctx.stroke();ctx.setLineDash([]);
+    if(p.length===1){ctx.beginPath();ctx.arc(x(p[0].x),y(p[0].y),3,0,Math.PI*2);ctx.fill();}
+  });
+}
+function draw(){
+  if(!view)return;
+  const chosen=$("strategy").value, zero=new Date(active().delivery_start_utc).getTime();
+  const x=t=>(new Date(t).getTime()-zero)/3600000;
+  const methods=[["B02","Native no text"],["B03","German numerical"],["B05","Numerical retrieval"]];
+  if(view.mode==="H60") methods.push(["B06","Frozen reference"]);
+  if(chosen==="R_text"||chosen==="T11_context") methods.push(["R_same","Identical-information retrieval"]);
+  methods.push([chosen,name(chosen)]);
+  const tracks=[
+    ...methods.map(([arm,label])=>({name:label,
+      color:colors[arm]||colors.text,values:view.forecasts.filter(r=>r.strategy===arm)
+        .map(r=>({x:x(r.delivery_start_utc),y:r.point,low:arm===chosen?r["q0.05"]:null,
+          high:arm===chosen?r["q0.95"]:null}))})),
+    {name:"Released ID-AEP",color:colors.actual,values:view.outcomes.map(r=>({x:x(r.delivery_start),y:r.actual_idaep_eur_mwh}))},
+    {name:"Issue-eligible auction",color:colors.da,dash:[5,4],values:view.auction.map(r=>({x:x(r.delivery_start_utc),y:r.day_ahead_price_eur_mwh}))},
+    {name:"Later-known auction reference",color:"#a39278",dash:[2,4],
+      values:view.reference_auction.filter(r=>!view.auction.some(a=>a.delivery_start_utc===r.delivery_start))
+        .map(r=>({x:x(r.delivery_start),y:r.reference_day_ahead_eur_mwh}))}
+  ].filter(t=>t.values.length);
+  $("legend").replaceChildren(...tracks.map(t=>{
+    const z=el("span",t.name);z.style.setProperty("--series",t.color);return z;
+  }));
+  graph("prices",tracks);
+  graph("shift",[{color:colors.text,values:view.forecasts.filter(r=>r.strategy===chosen)
+    .map(r=>({x:x(r.delivery_start_utc),y:r.shift}))}]);
+  graph("errors",[["B02",colors.B02],[chosen,colors.text]].map(([s,c])=>({color:c,
+    values:view.forecasts.filter(r=>r.strategy===s).map(r=>({x:x(r.delivery_start_utc),y:r.absolute_error}))})));
+}
+function showPrompt(){
+  const prompt=view.prompts.find(p=>p.group===$("context").value);
+  $("briefing").textContent=prompt?.text||"No statement submitted.";
+  $("statement").textContent=prompt?JSON.stringify(JSON.parse(prompt.model_statement),null,2):"";
+  $("promptMeta").textContent=prompt?"Chronos text interface v1 · "+prompt.compiled_sha256.slice(0,12)
+    +" · frozen cutoff "+date(prompt.cutoff)+" · last available target "
+    +date(prompt.last_target)+" · "+(prompt.source_ids||"no article sources"):"";
+}
+function show(){
+  $("status").textContent=view.issued+" of 96 products issued · "+view.released+" realized prices released";
+  $("window").textContent=view.windows.length?"Shaded window · reconstructed European forecast, "
+    +berlin(view.windows[0].exact_effective_start_utc)+"–"+berlin(view.windows[0].exact_effective_end_utc)
+    +" Berlin. The window is a regional forecast scope.":"No exact forecast-time event window recorded.";
+  options("context",view.prompts.map(p=>[p.group,"Context ending "+date(p.last_target)]),$("context").value);
+  showPrompt();draw();
+  rows("sources",["Source / record","Published","Eligible by modeled clock","Evidence tier"],
+    view.sources.map(s=>{const a=el("a",s.source_id+" · "+s.title);
+      if(/^https?:\/\//.test(s.source_url)){a.href=s.source_url;a.target="_blank";a.rel="noopener noreferrer";}
+      return [a,date(s.source_publication_time_utc),date(s.available_at_utc),s.availability_tier];}));
+  rows("facts",["Fact / source","Topic","Role","Scope-preserving statement"],view.facts.map(f=>[
+    f.fact_id+" / "+f.source_id,f.topic,f.evidence_role,f.note]));
+  rows("weather",["Berlin hour","Wind m/s","Temperature °C","Solar W/m²","Δ wind m/s","Δ solar W/m²"],
+    view.weather.map(w=>[w.local_hour,n(w.wind_speed_ms_4site_mean),n(w.temperature_c_4site_mean),
+      n(w.shortwave_radiation_wm2_4site_mean),n(w.revision_wind_speed_ms_4site_mean),
+      n(w.revision_shortwave_radiation_wm2_4site_mean)]));
+  rows("neighbors",["Block","Rank","Delivery","Label release","Selection issue","Weight","Distance"],
+    view.neighbors.map(r=>[r.analogue_block,r.rank,date(r.delivery),date(r.release),date(r.selection_issue),
+      n(r.weight,4),n(r.distance,3)]));
+  const heat=new Map(view.heatmap.map(r=>[r.case_id+"|"+r.strategy,r]));
+  const arms=names.map((_,i)=>"T"+String(i+1).padStart(2,"0")+(i===10?"_context":"_both"));
+  rows("heat",["Event",...names],heat.size?cat.cases.map(c=>{
+    const b=heat.get(c.case_id+"|B02");
+    return [c.case_id,...arms.map(a=>{
+      const v=heat.get(c.case_id+"|"+a);
+      if(!b||!v)return "—";
+      const diff=b.mean-v.mean;
+      return {text:n(diff,1),title:v.size+" matched products",
+        color:"hsl("+(diff>=0?141:13)+" 50% "+(95-Math.min(28,Math.abs(diff)*1.3))+"%)"};
+    })];
+  }):[]);
+}
+async function replay(){
+  const id=++serial;
+  $("clock").textContent=berlin(at())+" Berlin · "+date(at());
+  $("status").textContent="Loading replay…";
+  try{
+    const p=new URLSearchParams({case:$("case").value,mode:$("mode").value,strategy:$("strategy").value,at:at()});
+    const data=await get("/api/replay?"+p);
+    if(id===serial){view=data;show();}
+  }catch(e){if(id===serial)$("status").textContent=e.message;}
+}
+function selectEvent(){
+  const event=active();
+  start=new Date(event.issue_time_utc).getTime()-4*q;
+  const end=new Date(event.target_release_utc).getTime()+2*q;
+  $("time").max=Math.round((end-start)/q);
+  $("time").value=$("mode").value==="D1_1800"?4:
+    Math.round((new Date(event.delivery_start_utc).getTime()-3600000-start)/q);
+  replay();
+}
+async function setup(){
+  cat=await get("/api/catalogue");
+  options("case",cat.cases.map(c=>[c.case_id,c.case_id+" · "+c.delivery_day_berlin+" · "+c.title]));
+  options("strategy",cat.strategies.map(s=>[s,name(s)]),"T01_both");
+  $("case").onchange=$("mode").onchange=$("issued").onclick=selectEvent;
+  $("strategy").onchange=replay;$("context").onchange=showPrompt;
+  $("mature").onclick=()=>{$("time").value=$("time").max;replay();};
+  $("time").oninput=()=>{clearTimeout(timer);timer=setTimeout(replay,100);};
+  window.addEventListener("resize",draw);selectEvent();
+}
+setup().catch(e=>{$("status").textContent=e.message;});
+</script>
+</body>
+</html>

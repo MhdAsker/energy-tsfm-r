@@ -54,3 +54,30 @@ All shifts and errors are in €/MWh. The first four comparisons cover 960 produ
 Within the counterfactual 12:00–16:00 Berlin target window, strongly bullish wording moved the forecast upward on 32.5% of D1 products and 30.0% of H60 products versus factual text. Its mean shift was −13.97 and −12.01 respectively. Strongly bearish wording moved the forecast downward on 77.5% and 70.0%. The whole-window response must be interpreted relative to the reference. Comparing the bullish instruction directly with the bearish instruction raised the targeted forecast by 2.89 at D1 and 1.70 at H60 on average. Removing the bullish instruction's location moved in-window forecasts by 17.99 and 12.49 on average relative to the localized variant. Instruction strength, direction and timing affect the result together.
 
 Equivalent wording moved forecasts despite nearly unchanged mean errors. The model's sensitivity is strongest as a diagnostic of forecast behavior. In the main study, compact H60 text narrowed the mean native 90% interval from 320.59 to 222.82 and improved pinball loss from 16.23 to 14.63, with 92.8% coverage. D1 compact text narrowed the interval and achieved 88.2% coverage with little change in pinball loss. [Sensitivity table](../results/phase7/sensitivity.csv) · [Temporal profiles](../results/phase7/figures/narrative-sensitivity.svg) · [Full calibration](../results/phase7/metrics.csv)
+
+## Phase 9 · ECS-12 narrative sensitivity
+
+The source sentences, the last available ID-AEP history and the forecast target are held fixed in the layout comparisons. Prose and the length-matched irrelevant inventory control averaged 59.7 words per context. Longer equivalent phrasing averaged 99.4 words. The facts remain source-scoped when language changes. The hypothetical upward and downward stress claims use a separate native level-shift statement and never enter a sourced forecast.
+
+The local ledger holds exact Chronos inputs and the compiled text, positions and hint fingerprint. The published interface audit counts where identical factual records actually reached different native interface inputs and where an edit had no matching text to change.
+
+| Intervention versus factual prose | D1 mean absolute shift | H60 mean absolute shift | D1 Δ MAE | H60 Δ MAE |
+|---|---:|---:|---:|---:|
+| Reorder identical facts | 11.70 | 10.94 | +3.28 | +6.95 |
+| Longer equivalent wording | 4.01 | 3.16 | +0.30 | +0.83 |
+| Same values in decimal notation | 0.42 | 0.72 | −0.19 | +0.40 |
+| Technical synonyms | 0.25 | 0.33 | +0.12 | +0.29 |
+| Add the delivery date | 4.65 | 3.11 | +1.95 | +1.43 |
+| Generalize named assets or holidays | 0.48 | 0.36 | +0.31 | +0.28 |
+| Add explicit uncertainty | 1.95 | 1.32 | −0.41 | −0.60 |
+| Read for resilience | 3.93 | 2.61 | +2.28 | +0.45 |
+| Read for risks | 4.16 | 1.70 | +2.06 | +0.81 |
+| Length-matched irrelevant text | 10.56 | 4.80 | +2.61 | −1.85 |
+
+Each row uses 1,152 products per clock, including H60 direct fallbacks. Units are €/MWh. Across eight equivalent formats, the average within-product standard deviation was 5.16 at D1 and 4.00 at H60. The maximum separation between equivalent-format forecasts was 84.38 and 81.20. Reordering shifted D1 prices down by 0.80 on average and H60 prices up by 3.95. The large absolute movement despite modest mean displacement shows how opposing changes can cancel. The irrelevant control lowered the average forecast by 7.40 at D1 and 3.19 at H60. Its H60 difference against prose had an unadjusted interval of [−3.53, −0.31]. Better error against a specific prose control can arise without any additional market information.
+
+Strong upward instructions moved 53.2% of D1 and 56.7% of H60 products upward versus prose. Their average shifts were −0.91 and −0.55 and their MAE changes were +1.17 and +0.32. Strong downward instructions moved 49.6% and 46.4% downward, averaging −1.92 and −1.39. Their MAE changes were +0.68 and +0.08. Conditional direction produced similarly mixed responses. Following a direction on a particular product and improving outcome error are separate observations.
+
+Compact bullets, prose and structured fact rows remained distinct at the native interface. The decimal and terminology edits left 10 of 12 D1 and 20 of 24 H60 contexts identical because the edit did not apply. None of the different submitted strings in the audited pairs produced the same compiled interface. The dated and localized controls have small or uneven support. These results characterize prompt sensitivity rather than independent predictive skill.
+
+[Sensitivity data](../results/phase9/paraphrase_sensitivity.csv) · [Compiled equivalence audit](../results/phase9/compiled_equivalence.csv) · [Narrative shift figure](../results/phase9/figures/narrative-bias.svg)

@@ -1,0 +1,18 @@
+reference_commit: 9b6cc3df659d22f972108a2f0a5f591416c9f35e
+bundle_sha256: 3df52717b6e9ee82e67e0349b6b13052517be46dfa7333fccbd459c6fae15d01
+context_quarters: 288
+path_quarters: {D1_1800: 288, H60: 208}
+batch_size: 12
+seed: 920261230
+bootstrap_draws: 10000
+training_end_utc: '2026-01-01T00:00:00Z'
+retrieval_neighbors: 50
+retrieval_temperature: 0.25
+high_price: 200
+primary:
+  - [T01_both, B02]
+  - [T02_both, T01_both]
+  - [T12_both, T01_both]
+  - [T01_both, T01_weather]
+  - [R_text, R_same]
+  - [C_news, C_control]
